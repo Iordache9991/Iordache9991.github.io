@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acciones Solidarias - LA SALLE</title>
+    <link rel="icon" href="EstrellaSalle.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="./efectos/efectos.css">
+    <script src="./efectos/efectos.js" defer></script>
+
+
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+
+        /* --- NAVEGACIÓN Y CABECERA --- */
+        header { background-color: #003366; color: #ffffff; text-align: center; padding: 2rem 0; border-bottom: 5px solid #ffbf00; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        nav ul li a { text-decoration: none; color: white; font-weight: bold; padding: 8px 15px; border-radius: 5px; transition: background 0.3s ease; }
+        nav ul li a:hover { background-color: #ffbf00; }
+
+        /* --- ESTRUCTURA PRINCIPAL --- */
+        main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        .introduccion { text-align: center; margin-bottom: 3rem; padding: 1rem; background-color: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h2 { color: #003366; margin-bottom: 1rem; }
+
+        .foto1{ text-align: center; border-radius: 5px; border-style: initial; max-width: 100%; height: auto; margin-bottom: 20px; }
+
+        /* --- TABLA Y BUSCADOR --- */
+        .controles-tabla { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center;}
+        .tabla-proyectos { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .table thead { background-color: #003366; color: white; }
+
+        /* --- BOTONES Y LISTAS --- */
+        .btn-ir { background-color: #ffbf00; color: white; border: none; padding: 5px 12px; border-radius: 4px; text-decoration: none; font-size: 0.8rem; white-space: nowrap; transition: background 0.3s; }
+        .btn-ir:hover { background-color: #e67e22; color: white; }
+        .proyecto-item { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .proyecto-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+        /* --- PIE DE PÁGINA --- */
+        footer { text-align: center; padding: 1.5rem; background-color: #333; color: white; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <video autoplay loop muted playsinline><source src="./video.mp4" type="video/mp4"></video>
+        <h1>Colegios de La Salle - Solidaridad</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="#proyectos-completos">Nuestras Acciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="background"></div>
+    <main>
+
+        <!-- INTRODUCCIÓN -->
+        <div style="text-align: center;">
+            <div id="logo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="introduccion">
+            <h2>Marcando la diferencia juntos</h2>
+            <p>Bienvenidos a la página de iniciativas solidarias de LA SALLE.</p>
+            <p>LA SALLE es una red de centros educativos con un millón de alumnos en 77 países de todo el mundo. Nuestro planteamiento educativo trabaja los valores de responsabilidad, justicia, interioridad, trascendencia, creatividad, etc.</p>
+            <p>Los centros La Salle reciben su nombre de San Juan Bautista de La Salle quien, a finales del s. XVII se asoció con unos maestros para mantener escuelas dedicadas a los niños pobres. Con ellos fundó el Instituto de los Hermanos de las Escuelas Cristianas.</p>
+            <p>En esta página hacemos un pequeño recopilatorio de todas las acciones solidarias que realizan diferentes centros alrededor del mundo.</p>
+        </div>
+    
+        <!-- SECCIÓN DE BUSCADOR Y TABLA -->
+        <section id="proyectos-completos" class="container mt-5">
+            <h2 class="text-center mb-4"><a href="#proyectos-completos">Buscador de Proyectos Solidarios</a></h2>
+        
+            <!-- El menú desplegable ahora está vacío, el código JS de abajo lo rellenará solo -->
+            <div class="controles-tabla">
+                <input type="text" id="inputBusqueda" onkeyup="filtrarTabla()" class="form-control" placeholder="Buscar por proyecto o palabra clave..." style="max-width: 400px;">
+                <select id="filtroColegio" onchange="filtrarTabla()" class="form-select" style="max-width: 250px;">
+                    <option value="">Todos los Colegios</option>
+                    <!-- Aquí se inyectan los colegios automáticamente -->
+                </select>
+            </div>
+        
+            <div class="tabla-proyectos">
+                <table class="table table-hover mb-0" id="tablaProyectos">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%;">Colegio/Institución</th>
+                            <th>Proyectos y Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                        <!-- Aquí se inyectan las filas automáticamente -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <video autoplay loop muted playsinline><source src="./video.mp4" type="video/mp4"></video>
+
+        <p>© 2026 La Salle. De compromiso en compromiso.</p>
+    </footer>
+
+    <!-- ====================================================================== -->
+    <!-- ZONA DE PLANTILLA (SOLO TIENES QUE TOCAR AQUÍ PARA AÑADIR/QUITAR)      -->
+    <!-- ====================================================================== -->
+    <script>
+        // 1. LISTA DE PROYECTOS
+        // ¿Quieres añadir uno nuevo? Copia una línea, ponle un ID único, el colegio y el título. ¡Listo!
+        const listaProyectos = [
+            { id: "op_kilo_1", colegio: "La Salle Sagrado Corazón", titulo: "Operación Kilo" },
+            { id: "ruta_peregrina", colegio: "La Salle Sagrado Corazón", titulo: "Actividad de Servicio del Proyecto Ruta Peregrina" },
+            { id: "salle_activa", colegio: "La Salle Sagrado Corazón", titulo: "La Salle Activa" },
+            
+            { id: "captura_vida", colegio: "La Salle La Seu d'Urgell", titulo: "Captura la Vida: Fotografía Móvil Intergeneracional" },
+            { id: "uniraid", colegio: "La Salle La Seu d'Urgell", titulo: "Proyecto Uniraid" },
+            { id: "encesa_solidaria", colegio: "La Salle La Seu d'Urgell", titulo: "Campaña publicitaria de 'La Encesa Solidària'" },
+            
+            { id: "torneo_proyde", colegio: "La Salle Mollerussa", titulo: "Solidaridad y deporte “Torneo solidario a favor de PROYDE”" },
+            { id: "mercado_navidad", colegio: "La Salle Mollerussa", titulo: "Mercado Solidario de Navidad" },
+            
+            { id: "mercadillo_virlecha", colegio: "La Salle Virlecha", titulo: "Mercadillo solidario" },
+            { id: "tienda_fisica", colegio: "La Salle Virlecha", titulo: "Tienda Física" },
+            { id: "biosaludable", colegio: "La Salle Virlecha", titulo: "Parque biosaludable" },
+            
+            { id: "juegaterapia", colegio: "Colegio La Salle Virgen del Mar", titulo: "Juegaterapia" },
+            { id: "alzheimer", colegio: "Colegio La Salle Virgen del Mar", titulo: "Centro de dia alzeimer Jose Bueno" },
+            { id: "estrellas", colegio: "Colegio La Salle Virgen del Mar", titulo: "Noches con Estrellas" },
+            { id: "donacion_sangre", colegio: "Colegio La Salle Virgen del Mar", titulo: "Campaña donacion de sangre" },
+            
+            { id: "visita_nazaret", colegio: "Noelia Martinez Serrano", titulo: "Visita navideña casa Nazaret" },
+            
+            { id: "recogida_alimentos_sjb", colegio: "Colegio San Juan Bautista", titulo: "Recogida de alimentos" },
+            { id: "villancicos", colegio: "Colegio San Juan Bautista", titulo: "Cantar Villancicos" },
+            { id: "bocadillo", colegio: "Colegio San Juan Bautista", titulo: "Bocadillo solidario" },
+            { id: "recogida_ropa", colegio: "Colegio San Juan Bautista", titulo: "Recogida de ropa" },
+            { id: "reparacion_coches", colegio: "Colegio San Juan Bautista", titulo: "Reparación coches de compañeros" },
+            
+            { id: "comercio_justo_sj", colegio: "La Salle Sagrado Corazón de Jesús", titulo: "Punto de Venta de Comercio Justo" },
+            
+            { id: "op_kilo_2", colegio: "Irungo La Salle", titulo: "Operación Kilo" },
+            { id: "proyde_proega", colegio: "La Salle Irun", titulo: "Proyde-Proega" },
+            
+            { id: "chocolatada", colegio: "CC La Salle Inca", titulo: "Chocolatada" },
+            
+            { id: "acciones_eutiquio", colegio: "Colegio San Eutiquio La Salle", titulo: "Hay varias acciones en este sentido" },
+            
+            { id: "huerto", colegio: "La Salle - La Estrella", titulo: "Conoce nuestro huerto" },
+            { id: "salto_72cm", colegio: "La Salle - La Estrella", titulo: "Un gran salto de 72 cm" },
+            
+            { id: "tandanacui", colegio: "La Salle Santo Ángel", titulo: "Tandanacui y Proyde" },
+            
+            { id: "comercio_justo_paterna", colegio: "EP La Salle Paterna", titulo: "Comercio Justo" },
+            
+            { id: "lazaro", colegio: "Institución La Salle", titulo: "Proyecto Lázaro" },
+            { id: "rayo_macqueen", colegio: "Institución La Salle", titulo: "Rayo Macqueen" },
+            { id: "op_kilo_3", colegio: "Institución La Salle", titulo: "Operacion Kilo" }
+            
+            // PLANTILLA DE EJEMPLO PARA AÑADIR UNO NUEVO:
+            // , { id: "enlace_sin_espacios", colegio: "Nombre del Colegio", titulo: "Nombre del proyecto" }
+        ];
+
+
+        // -------------------------------------------------------------------------
+        // 2. MOTOR DE CONSTRUCCIÓN AUTOMÁTICA (¡No necesitas tocar esto jamás!)
+        // -------------------------------------------------------------------------
+        window.onload = function() {
+            const selectFiltro = document.getElementById("filtroColegio");
+            const cuerpoTabla = document.getElementById("cuerpoTabla");
+            
+            // Agrupar los proyectos automáticamente por el nombre del colegio
+            const colegiosAgrupados = {};
+            listaProyectos.forEach(p => {
+                if (!colegiosAgrupados[p.colegio]) colegiosAgrupados[p.colegio] = [];
+                colegiosAgrupados[p.colegio].push(p);
+            });
+
+            // Rellenar el desplegable con los nombres de los colegios
+            Object.keys(colegiosAgrupados).forEach(nombreColegio => {
+                let option = document.createElement("option");
+                option.value = nombreColegio;
+                option.text = nombreColegio;
+                selectFiltro.appendChild(option);
+            });
+
+            // Dibujar la tabla y agrupar las filas
+            let htmlTabla = "";
+            Object.keys(colegiosAgrupados).forEach(nombreColegio => {
+                htmlTabla += `
+                <tr>
+                    <td class="align-middle fw-bold text-primary">${nombreColegio}</td>
+                    <td>
+                        <ul class="list-unstyled mb-0">`;
+                
+                // Añadir cada proyecto a la lista de ese colegio
+                colegiosAgrupados[nombreColegio].forEach(proj => {
+                    htmlTabla += `
+                            <li class="d-flex justify-content-between align-items-center proyecto-item">
+                                <span>${proj.titulo}</span>
+                                <a href="detalle.html?proyecto=${proj.id}" class="btn-ir">Ver Proyecto</a>
+                            </li>`;
+                });
+                
+                htmlTabla += `
+                        </ul>
+                    </td>
+                </tr>`;
+            });
+            
+            // Inyectar todo en la página
+            cuerpoTabla.innerHTML = htmlTabla;
+        };
+
+        // -------------------------------------------------------------------------
+        // 3. MOTOR DEL BUSCADOR INTELIGENTE
+        // -------------------------------------------------------------------------
+        function filtrarTabla() {
+            var input = document.getElementById("inputBusqueda");
+            var filter = input.value.toUpperCase();
+            var select = document.getElementById("filtroColegio");
+            var filterCole = select.value.toUpperCase();
+            
+            var table = document.getElementById("tablaProyectos");
+            var tr = table.getElementsByTagName("tbody")[0].getElementsByTagName("tr");
+        
+            for (var i = 0; i < tr.length; i++) {
+                var tdCole = tr[i].getElementsByTagName("td")[0]; 
+                var tdProjs = tr[i].getElementsByTagName("td")[1]; 
+                
+                if (tdCole && tdProjs) {
+                    var txtValueCole = tdCole.textContent || tdCole.innerText;
+                    var matchColegio = filterCole === "" || txtValueCole.toUpperCase().indexOf(filterCole) > -1;
+                    
+                    var liItems = tdProjs.getElementsByTagName("li");
+                    var hasVisibleLi = false;
+
+                    for (var j = 0; j < liItems.length; j++) {
+                        var spanProj = liItems[j].getElementsByTagName("span")[0];
+                        var txtValueProj = spanProj.textContent || spanProj.innerText;
+                        
+                        var matchText = filter === "" || 
+                                        txtValueCole.toUpperCase().indexOf(filter) > -1 || 
+                                        txtValueProj.toUpperCase().indexOf(filter) > -1;
+
+                        if (matchColegio && matchText) {
+                            liItems[j].style.display = ""; 
+                            hasVisibleLi = true;
+                        } else {
+                            liItems[j].style.display = "none"; 
+                        }
+                    }
+
+                    if (hasVisibleLi) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>

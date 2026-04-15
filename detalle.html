@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Acción - LA SALLE</title>
+    
+    <link rel="icon" href="EstrellaSalle.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./efectos/efectos.css">
+    <script src="./efectos/efectos.js" defer></script>
+
+    <style>
+        /* --- ESTILOS COMPARTIDOS --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+
+        header { background-color: #003366; color: #ffffff; text-align: center; padding: 2rem 0; border-bottom: 5px solid #ffbf00; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; margin-top: 15px; padding: 0; }
+        nav ul li a { text-decoration: none; color: white; font-weight: bold; padding: 8px 15px; border-radius: 5px; transition: background 0.3s ease;}
+        nav ul li a:hover { background-color: #ffbf00; }
+
+        footer { text-align: center; padding: 1.5rem; background-color: #333; color: white; margin-top: 2rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <video autoplay loop muted playsinline><source src="./video.mp4" type="video/mp4"></video>
+        <h1>Solidaridad en LA SALLE</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#proyectos-completos">Nuestras Acciones</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="background"></div>
+    <main class="container mt-5 mb-5">
+        <div class="card shadow border-0" style="max-width: 800px; margin: auto; border-radius: 15px;">
+            <div class="card-body text-center p-5">
+                
+                <h2 id="tituloColegio" class="mb-4" style="color: #003366; font-weight: bold;">Cargando...</h2>
+                
+                <img id="imagenAccion" src="" alt="Imagen de la acción" class="img-fluid rounded mb-4 shadow-sm" style="max-height: 400px; width: 100%; object-fit: cover;">
+                
+                <h3 id="nombreAccion" class="h5 mb-3 fw-bold" style="color: #333;">...</h3>
+                <hr style="width: 50px; margin: 0 auto 20px auto; border-top: 3px solid #ffbf00; opacity: 1;">
+                
+                <p id="descripcionAccion" class="text-muted mb-4" style="font-size: 1.1rem; line-height: 1.8;">...</p>
+                
+                <button class="btn btn-lg fw-bold px-5" style="background-color: #FFD700; color: #000; border-radius: 30px;">Colaborar Ahora</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <video autoplay loop muted playsinline><source src="./video.mp4" type="video/mp4"></video>
+        <p>© 2026 La Salle. De compromiso en compromiso.</p>
+    </footer>
+
+    <!-- ====================================================================== -->
+    <!-- ZONA DE DATOS (SOLO TIENES QUE TOCAR AQUÍ PARA EDITAR O AÑADIR)        -->
+    <!-- ====================================================================== -->
+    <script>
+        // La clave de la izquierda (ej: "op_kilo_1") DEBE SER EXACTAMENTE igual al 'id' que pusiste en index.html
+        
+        const proyectos = {
+            // --- LA SALLE SAGRADO CORAZÓN ---
+            /**/"op_kilo_1": { colegio: "La Salle Sagrado Corazón", titulo: "Operación Kilo", img: "./acciones/1.webp", desc: "Campaña de recogida de alimentos no perecederos para ayudar a las familias más necesitadas de nuestro entorno." },
+            /**/"ruta_peregrina": { colegio: "La Salle Sagrado Corazón", titulo: "Actividad de servicio del proyecto ruta peregrina", img: "./acciones/2.webp", desc: "Actividad de servicio a la comunidad enmarcada dentro del proyecto educativo de la Ruta Peregrina." },
+            /**/"salle_activa": { colegio: "La Salle Sagrado Corazón", titulo: "La Salle Activa", img: "./acciones/3.webp", desc: "Iniciativa de participación ciudadana y voluntariado promovida por La Salle Activa." },
+            
+            // --- LA SALLE LA SEU D'URGELL ---
+            /**/"captura_vida": { colegio: "La Salle La Seu d'Urgell", titulo: "Captura la Vida: Fotografía Móvil Intergeneracional", img: "./acciones/4.webp", desc: "Proyecto que une a diferentes generaciones compartiendo experiencias y aprendizajes a través de la fotografía móvil." },
+            /**/"uniraid": { colegio: "La Salle La Seu d'Urgell", titulo: "Proyecto Uniraid", img: "./acciones/5.webp", desc: "Participación en el gran rally solidario de estudiantes. Los alumnos recogen, preparan y transportan material escolar, ropa y juguetes cruzando el desierto para entregarlo en escuelas de zonas vulnerables de Marruecos." },
+            /**/"encesa_solidaria": { colegio: "La Salle La Seu d'Urgell", titulo: "Campaña publicitaria de 'La Encesa Solidària'", img: "./acciones/6.webp", desc: "Creación, diseño y difusión de la campaña de comunicación para dar visibilidad y apoyo a 'La Encesa Solidària'." },
+            
+            // --- LA SALLE MOLLERUSSA ---
+            /**/"torneo_proyde": { colegio: "La Salle Mollerussa", titulo: "Solidaridad y deporte “Torneo solidario a favor de PROYDE”", img: "./acciones/7.webp", desc: "Torneo deportivo organizado íntegramente por los alumnos para recaudar fondos destinados a los proyectos de desarrollo de PROYDE." },
+            /**/"mercado_navidad": { colegio: "La Salle Mollerussa", titulo: "Mercadillo solidario de navidad", img: "./acciones/8.webp", desc: "Venta de productos y manualidades creadas por la comunidad educativa durante las fiestas para destinar los beneficios a causas benéficas." },
+            
+            // --- LA SALLE VIRLECHA ---
+            /**/"mercadillo_virlecha": { colegio: "La Salle Virlecha", titulo: "Mercadillo solidario", img: "./acciones/9.webp", desc: "Mercadillo de objetos de segunda mano o artesanales gestionado por los alumnos para recaudar fondos solidarios." },
+            /**/"tienda_fisica": { colegio: "La Salle Virlecha", titulo: "Tienda Física", img: "./acciones/10.webp", desc: "Proyecto de tienda física con fines solidarios, fomentando el emprendimiento social entre el alumnado." },
+            /**/"biosaludable": { colegio: "La Salle Virlecha", titulo: "Parque biosaludable", img: "./acciones/11.webp", desc: "Iniciativa de diseño, construcción y mantenimiento de un parque con circuitos de ejercicio al aire libre. Pensado para mejorar la movilidad y salud física de las personas mayores del entorno." },
+            
+            // --- COLEGIO LA SALLE VIRGEN DEL MAR ---
+            /**/"juegaterapia": { colegio: "Colegio La Salle Virgen del Mar", titulo: "Juegaterapia", img: "./acciones/12.webp", desc: "Colaboración con la fundación Juegaterapia para ayudar a los niños hospitalizados a hacer su estancia más amena a través del juego." },
+            /**/"alzheimer": { colegio: "Colegio La Salle Virgen del Mar", titulo: "Centro de dia alzheimer Jose Bueno", img: "./acciones/13.webp", desc: "Proyecto de acompañamiento, estimulación cognitiva y realización de actividades conjuntas con los usuarios del centro de día." },
+            /**/"estrellas": { colegio: "Colegio La Salle Virgen del Mar", titulo: "Noches con estrellas", img: "./acciones/14.webp", desc: "Rutas nocturnas organizadas por alumnos y voluntarios para acercarse a las personas que viven en situación de calle, brindando compañía, escucha activa y calor humano." },
+            /**/"donacion_sangre": { colegio: "Colegio La Salle Virgen del Mar", titulo: "Campaña donacion Sangre", img: "./acciones/15.webp", desc: "Campaña escolar de concienciación y recogida de sangre en colaboración con los centros de transfusión de la ciudad." },
+            
+            // --- NOELIA MARTINEZ SERRANO ---
+            /**/"visita_nazaret": { colegio: "Noelia Martinez Serrano", titulo: "Visita navideña casa Nazaret", img: "./acciones/16.webp", desc: "Visita especial organizada durante la época navideña para compartir tiempo, actividades y alegría con los residentes de Casa Nazaret." },
+            
+            // --- COLEGIO SAN JUAN BAUTISTA ---
+            /**/"recogida_alimentos_sjb": { colegio: "Colegio San Juan Bautista", titulo: "Recogida de alimentos", img: "./acciones/17.webp", desc: "Campaña de recogida de alimentos de primera necesidad para abastecer los bancos de alimentos de Los Corrales de Buelna." },
+            /**/"villancicos": { colegio: "Colegio San Juan Bautista", titulo: "Cantar Villancicos", img: "./acciones/18.webp", desc: "Actividad musical solidaria para llevar el espíritu navideño a residencias de ancianos y calles del barrio." },
+            /**/"bocadillo": { colegio: "Colegio San Juan Bautista", titulo: "Bocadillo solidario", img: "./acciones/19.webp", desc: "Jornada en la que toda la comunidad educativa comparte un bocadillo básico y dona el importe de su almuerzo habitual a proyectos sociales." },
+            /**/"recogida_ropa": { colegio: "Colegio San Juan Bautista", titulo: "Recogida de ropa", img: "./acciones/20.webp", desc: "Recolección y clasificación de ropa en buen estado para darle una segunda vida a través de entidades sociales." },
+            /**/"reparacion_coches": { colegio: "Colegio San Juan Bautista", titulo: "Reparación coches de compañeros", img: "./acciones/21.webp", desc: "Iniciativa de apoyo mutuo donde los alumnos de ciclos de mecánica ayudan a reparar los vehículos de familias o compañeros que lo necesitan." },
+            
+            // --- LA SALLE SAGRADO CORAZÓN DE JESÚS ---
+            /**/"comercio_justo_sj": { colegio: "La Salle Sagrado Corazón de Jesús", titulo: "Punto de Venta de Comercio Justo", img: "./acciones/22.webp", desc: "Punto de información y venta gestionado por alumnos para fomentar el consumo ético y responsable de productos de comercio justo." },
+            
+            // --- IRUNGO LA SALLE & LA SALLE IRUN ---
+            /**/"op_kilo_2": { colegio: "Irungo La Salle", titulo: "Operación Kilo", img: "./acciones/23.webp", desc: "Tradicional campaña de recogida de kilos de alimentos no perecederos para el entorno local de Irún." },
+            /**/"proyde_proega": { colegio: "La Salle Irun", titulo: "Proyde - Proega", img: "./acciones/24.webp", desc: "Acciones de sensibilización y recaudación de fondos para apoyar los proyectos internacionales de la ONGD PROYDE-PROEGA." },
+            
+            // --- CC LA SALLE INCA ---
+            /**/"chocolatada": { colegio: "CC La Salle Inca", titulo: "Chocolatada", img: "./acciones/25.webp", desc: "Evento lúdico y solidario que reúne a la comunidad para recaudar fondos mientras se comparte un chocolate caliente." },
+            
+            // --- COLEGIO SAN EUTIQUIO LA SALLE ---
+            /**/"acciones_eutiquio": { colegio: "Colegio San Eutiquio La Salle", titulo: "Acciones Solidarias Varias", img: "./acciones/26.webp", desc: "Conjunto de micro-acciones y campañas de sensibilización impulsadas por los estudiantes durante el curso escolar." },
+            
+            // --- LA SALLE LA ESTRELLA ---
+            /**/"huerto": { colegio: "La Salle - La Estrella", titulo: "Conoce nuestro huerto", img: "./acciones/27.webp", desc: "Proyecto ecológico y de servicio vinculado al cuidado del medio ambiente, cultivando productos que luego se destinan a un fin social." },
+            /**/"salto_72cm": { colegio: "La Salle - La Estrella", titulo: "Un gran salto de 72 cm", img: "./acciones/28.webp", desc: "Proyecto de servicio vinculado a la superación de barreras arquitectónicas y sociales en el entorno cercano." },
+            
+            // --- LA SALLE SANTO ÁNGEL ---
+            /**/"tandanacui": { colegio: "La Salle Santo Ángel", titulo: "Tandanacui y Proyde", img: "./acciones/29.webp", desc: "Trabajo conjunto en red para dar soporte a las iniciativas solidarias de las organizaciones Tandanacui y Proyde." },
+            
+            // --- EP LA SALLE PATERNA ---
+            /**/"comercio_justo_paterna": { colegio: "EP La Salle Paterna", titulo: "Comercio Justo", img: "./acciones/30.webp", desc: "Campaña de concienciación y distribución de productos que garantizan condiciones de trabajo dignas en los países de origen." },
+            
+            // --- INSTITUCIÓN LA SALLE ---
+            "lazaro": { colegio: "Institución La Salle", titulo: "Proyecto Lázaro", img: "./acciones/31.webp", desc: "Campaña enfocada en dar una 'segunda vida' a la ropa. Los estudiantes gestionan la recogida, clasificación y dignificación de prendas para donarlas a familias vulnerables." },
+            "rayo_macqueen": { colegio: "Institución La Salle", titulo: "Rayo Macqueen", img: "./acciones/32.webp", desc: "Proyecto de servicio solidario gestionado e impulsado por el alumnado de la Institución La Salle." },
+            "op_kilo_3": { colegio: "Institución La Salle", titulo: "Operación Kilo", img: "./acciones/33.webp", desc: "Campaña anual masiva de recolección de alimentos destinados a entidades benéficas de la zona." }
+            
+            // ==============================================================================
+            // ¿CÓMO AÑADIR UN PROYECTO NUEVO?
+            // 1. Ve a la línea de arriba (op_kilo_3) y añádele una COMA al final -> },
+            // 2. Copia y pega esta plantilla en una nueva línea rellenando tus datos:
+            // "id_inventado": { colegio: "Nombre Insti", titulo: "Título", img: "foto.jpg", desc: "Texto..." }
+            // ==============================================================================
+        };
+
+        // -------------------------------------------------------------------------
+        // MOTOR DE LA PÁGINA (¡No necesitas tocar esto jamás!)
+        // -------------------------------------------------------------------------
+        function cargarContenido() {
+            const params = new URLSearchParams(window.location.search);
+            const idProyecto = params.get('proyecto');
+
+            // Si se entra a la página sin seleccionar un proyecto (directo desde el menú)
+            if (!idProyecto) {
+                document.getElementById('tituloColegio').innerText = "Nuestras Acciones";
+                document.getElementById('nombreAccion').innerText = "Selecciona un proyecto desde el Inicio";
+                document.getElementById('descripcionAccion').innerText = "Vuelve a la página principal y elige una acción solidaria de la lista para ver sus detalles aquí.";
+                document.getElementById('imagenAccion').style.display = 'none';
+                return;
+            }
+
+            const datos = proyectos[idProyecto];
+
+            // Si el proyecto existe en la base de datos de arriba
+            if (datos) {
+                document.getElementById('tituloColegio').innerText = datos.colegio;
+                document.getElementById('nombreAccion').innerText = datos.titulo;
+                document.getElementById('descripcionAccion').innerText = datos.desc;
+                document.getElementById('imagenAccion').src = datos.img;
+            } else {
+                // Si alguien modifica el link manualmente o hay un error de escritura
+                document.getElementById('tituloColegio').innerText = "Proyecto no encontrado";
+                document.getElementById('descripcionAccion').innerText = "Lo sentimos, no hemos podido cargar la información de esta acción. Vuelve al inicio e inténtalo de nuevo.";
+                document.getElementById('imagenAccion').style.display = 'none';
+            }
+        }
+
+        // Ejecutar la función cuando cargue la página
+        window.onload = cargarContenido;
+    </script>
+</body>
+</html>
